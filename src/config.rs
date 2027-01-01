@@ -115,7 +115,7 @@ where
     // Deserialize the string
     let value: String = String::deserialize(deserializer)?;
     // Attempt to parse the notification urgency
-    match Urgency::try_from(value.as_str()) {
+    match value.parse::<Urgency>() {
         Ok(urgency) => Ok(urgency),
         Err(e) => Err(D::Error::custom(format!(
             "Failed to parse notification urgency: {}",
